@@ -1,0 +1,60 @@
+---
+import { withBase } from '../utils/paths';
+---
+
+<footer>
+	<div class="footer-inner">
+		<a class="footer-brand" href={withBase('')}>RESYNCED<span>_</span></a>
+		<p>Broadcasting from somewhere the city forgot to map.</p>
+		<div class="footer-meta">
+			<span>NO SPONSORS. NO SAFE HARBOR.</span>
+			<a href={withBase('rss.xml')}>TAKE THE FEED ↗</a>
+		</div>
+	</div>
+</footer>
+
+<style>
+	footer {
+		border-top: 1px solid var(--line);
+		background: #050b08;
+	}
+	.footer-inner {
+		max-width: 1180px;
+		margin: 0 auto;
+		padding: 2rem 1.25rem;
+	}
+	.footer-brand {
+		color: var(--phosphor);
+		font-size: 1.25rem;
+		font-weight: 900;
+		letter-spacing: -0.05em;
+		text-decoration: none;
+	}
+	.footer-brand span {
+		color: var(--amber);
+	}
+	p {
+		margin: 0.35rem 0 1.5rem;
+		color: var(--dim);
+		font-size: 0.8rem;
+	}
+	.footer-meta {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-top: 0.8rem;
+		border-top: 1px solid var(--line);
+		color: var(--dim);
+		font-size: 0.65rem;
+		letter-spacing: 0.1em;
+	}
+	.footer-meta a {
+		color: var(--amber);
+		text-decoration: none;
+	}
+	@media (max-width: 500px) {
+		.footer-meta {
+			flex-direction: column;
+		}
+	}
+</style>

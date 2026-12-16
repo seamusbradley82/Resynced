@@ -1,0 +1,155 @@
+---
+import { SITE_TITLE } from '../consts';
+import { withBase, withoutBase } from '../utils/paths';
+const pathname = withoutBase(Astro.url.pathname);
+---
+
+<header>
+	<div class="utility-bar">
+		<span>INDEPENDENT SIGNAL // NIGHT CITY</span>
+		<span class="signal-status"><i aria-hidden="true"></i> UPLINK UNSTABLE</span>
+	</div>
+	<div class="masthead">
+		<a class="wordmark" href={withBase('')} aria-label={`${SITE_TITLE} home`}>
+			<span class="mark">R<span>/</span></span>
+			<span>{SITE_TITLE}<small>THE CITY, WITHOUT PERMISSION</small></span>
+		</a>
+		<div class="byline">A pirate frequency<br /><b>by @_Sync</b></div>
+	</div>
+	<nav aria-label="Main navigation">
+		<div class="nav-links">
+			<a href={withBase('')} aria-current={pathname === '/' ? 'page' : undefined}>01 / FRONT PAGE</a>
+			<a href={withBase('blog/')} aria-current={pathname.startsWith('/blog') ? 'page' : undefined}>02 / DISPATCHES</a>
+			<a href={withBase('about/')} aria-current={pathname === '/about/' ? 'page' : undefined}>03 / ABOUT THE SIGNAL</a>
+		</div>
+		<a class="frequency" href={withBase('rss.xml')}>RSS <span aria-hidden="true">↗</span></a>
+	</nav>
+</header>
+
+<style>
+	header {
+		position: relative;
+		z-index: 1;
+		border-bottom: 1px solid var(--line);
+		background: var(--ink);
+	}
+	.utility-bar,
+	nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.65rem max(1.25rem, calc((100vw - 1180px) / 2));
+		color: var(--dim);
+		font-size: 0.68rem;
+		letter-spacing: 0.12em;
+	}
+	.utility-bar {
+		border-bottom: 1px solid var(--line);
+		background: #050b08;
+	}
+	.signal-status {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: var(--phosphor);
+	}
+	.signal-status i {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--phosphor);
+		box-shadow: 0 0 9px var(--phosphor);
+	}
+	.masthead {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		max-width: 1180px;
+		margin: 0 auto;
+		padding: 1.25rem 1.25rem 1.1rem;
+	}
+	.wordmark {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		color: var(--phosphor);
+		font-size: clamp(1.65rem, 4vw, 2.5rem);
+		font-weight: 900;
+		letter-spacing: -0.07em;
+		text-decoration: none;
+	}
+	.wordmark small {
+		display: block;
+		margin-top: 0.15rem;
+		color: var(--dim);
+		font-size: 0.53rem;
+		font-weight: 500;
+		letter-spacing: 0.2em;
+	}
+	.mark {
+		display: grid;
+		width: 2.65rem;
+		height: 2.65rem;
+		place-items: center;
+		border: 1px solid var(--phosphor);
+		font-size: 1.4rem;
+	}
+	.mark span {
+		color: var(--amber);
+	}
+	.byline {
+		color: var(--dim);
+		font-size: 0.75rem;
+		line-height: 1.6;
+		text-align: right;
+	}
+	.byline b {
+		color: var(--phosphor);
+		font-weight: 500;
+	}
+	nav {
+		border-top: 1px solid var(--line);
+		padding-top: 0;
+		padding-bottom: 0;
+	}
+	.nav-links {
+		display: flex;
+		gap: clamp(0.75rem, 3vw, 2rem);
+	}
+	nav a {
+		display: inline-block;
+		padding: 0.85rem 0;
+		color: var(--dim);
+		text-decoration: none;
+		transition: color 150ms ease;
+	}
+	nav a:hover,
+	nav a[aria-current='page'] {
+		color: var(--phosphor);
+	}
+	nav a[aria-current='page'] {
+		font-weight: bolder;
+	}
+	.frequency {
+		color: var(--amber);
+	}
+	@media (max-width: 600px) {
+		.utility-bar,
+		nav {
+			padding-right: 1rem;
+			padding-left: 1rem;
+		}
+		.utility-bar {
+			font-size: 0.56rem;
+		}
+		.nav-links {
+			gap: 0.8rem;
+		}
+		nav a {
+			font-size: 0.58rem;
+		}
+		.frequency {
+			display: none;
+		}
+	}
+</style>

@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import StoryCard from '../../components/StoryCard.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<SiteLayout
+	title="Dispatches // Resynced"
+	description="Every dispatch from @_Sync's independent wire. Unverified, uncensored, and filed from the city."
+>
+	<main class="page-shell archive">
+		<div class="archive-heading">
+			<div class="eyebrow">ALL TRANSMISSIONS / {String(posts.length).padStart(2, '0')} FILES</div>
+			<h1>Dispatches<span>.</span></h1>
+			<p>
+				Fragments from the undercity. Some witnessed, some whispered. None cleared by corporate
+				comms.
+			</p>
+		</div>
+		<div class="archive-status">
+			<span><i></i> ARCHIVE MIRROR: ACTIVE</span>
+			<span>SORTED BY ARRIVAL / NOT IMPORTANCE</span>
+		</div>
+		<div class="story-grid">
+			{posts.map((post) => <StoryCard post={post} />)}
+		</div>
+	</main>
+</SiteLayout>
+
+<style>
+	.archive {
+		min-height: 65vh;
+		padding-top: 3.2rem;
+		padding-bottom: 5rem;
+	}
+	.archive-heading {
+		max-width: 650px;
+		margin-bottom: 2rem;
+	}
+	h1 {
+		margin: 0.6rem 0 0.35rem;
+		color: var(--phosphor);
+		font-size: clamp(2.5rem, 8vw, 5rem);
+		letter-spacing: -0.08em;
+		line-height: 1;
+	}
+	h1 span {
+		color: var(--amber);
+	}
+	.archive-heading p {
+		margin: 0;
+		color: var(--dim);
+		font-size: 0.9rem;
+	}
+	.archive-status {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1rem;
+		padding: 0.7rem 0;
+		border-top: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
+		color: var(--dim);
+		font-size: 0.61rem;
+		letter-spacing: 0.1em;
+	}
+	.archive-status span:first-child {
+		color: var(--phosphor);
+	}
+	.archive-status i {
+		display: inline-block;
+		width: 5px;
+		height: 5px;
+		margin-right: 0.4rem;
+		border-radius: 50%;
+		background: var(--phosphor);
+	}
+	.story-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+	@media (max-width: 800px) {
+		.story-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 560px) {
+		.story-grid {
+			grid-template-columns: 1fr;
+		}
+		.archive-status span:last-child {
+			display: none;
+		}
+	}
+</style>

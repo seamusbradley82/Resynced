@@ -1,0 +1,188 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<SiteLayout
+	title="About the Signal // Resynced"
+	description="Meet @_Sync, the unlicensed voice behind Resynced."
+>
+	<main class="page-shell about-page">
+		<div class="eyebrow">ABOUT THIS FREQUENCY / READ BEFORE YOU TRUST</div>
+		<h1>Someone has to<br />keep the receipts<span>.</span></h1>
+		<div class="about-grid">
+			<article class="about-copy prose">
+				<p class="intro">
+					They call me <strong>@_Sync</strong>. The underscore is a scar. The sync is a joke.
+				</p>
+				<p>
+					I used to file clean copy for people who put their names on buildings. Then I watched a
+					corporation buy the rain, a mayor rent out the skyline, and a news desk spike a story
+					because the truth arrived without a sponsor. I quit. Or got fired. The paperwork tells
+					both stories.
+				</p>
+				<p>
+					Now I collect things the city would rather misplace: a voice memo with the metadata
+					scrubbed off, a transit map that shows one extra stop, a source who insists they never
+					existed. I send what I can through this frequency. It isn't the whole truth. The whole
+					truth has lawyers.
+				</p>
+				<blockquote>
+					Don't take my word for it. Take notes. Check the timestamps. Ask who got paid to look
+					away.
+				</blockquote>
+				<p>
+					Resynced runs on borrowed bandwidth and bad coffee. If a dispatch sounds impossible,
+					that doesn't make it false. If it sounds convenient, check who wrote the press release.
+				</p>
+			</article>
+			<aside class="transmitter-card">
+				<div class="card-label">TRANSMITTER / UNKNOWN LOCATION</div>
+				<div class="transmitter-art" aria-hidden="true">
+					<span class="ring ring-one"></span>
+					<span class="ring ring-two"></span>
+					<span class="core">R<span>/</span></span>
+				</div>
+				<dl>
+					<div><dt>CALLSIGN</dt><dd>@_Sync</dd></div>
+					<div><dt>KNOWN ALIAS</dt><dd>THE STATIC</dd></div>
+					<div><dt>LAST PING</dt><dd>RELAY 09 / 03:17</dd></div>
+					<div><dt>STATUS</dt><dd class="status">STILL TRANSMITTING</dd></div>
+				</dl>
+				<p class="fiction-note">
+					OUT OF CHARACTER: Resynced is an in-universe publication for a tabletop roleplaying
+					campaign. All reporting, people, and events are fictional.
+				</p>
+			</aside>
+		</div>
+		<a class="archive-link" href={withBase('blog/')}>READ THE DISPATCHES <span>→</span></a>
+	</main>
+</SiteLayout>
+
+<style>
+	.about-page {
+		padding-top: 3.2rem;
+		padding-bottom: 5rem;
+	}
+	h1 {
+		margin: 0.8rem 0 2rem;
+		color: var(--phosphor);
+		font-size: clamp(2.6rem, 8vw, 5rem);
+		letter-spacing: -0.08em;
+		line-height: 1;
+	}
+	h1 span {
+		color: var(--amber);
+	}
+	.about-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.7fr);
+		gap: 3rem;
+		align-items: start;
+	}
+	.about-copy {
+		padding-top: 0.5rem;
+	}
+	.intro {
+		color: var(--phosphor);
+		font-size: 1.2rem;
+	}
+	.intro strong {
+		color: var(--amber);
+		font-weight: 500;
+	}
+	.transmitter-card {
+		padding: 1rem;
+		border: 1px solid var(--line);
+		background: var(--panel);
+	}
+	.card-label {
+		color: var(--dim);
+		font-size: 0.62rem;
+		letter-spacing: 0.09em;
+	}
+	.transmitter-art {
+		position: relative;
+		display: grid;
+		height: 185px;
+		place-items: center;
+		overflow: hidden;
+		margin: 0.9rem 0;
+		border: 1px solid var(--line);
+		background:
+			linear-gradient(transparent 49.5%, var(--line) 50%, transparent 50.5%),
+			linear-gradient(90deg, transparent 49.5%, var(--line) 50%, transparent 50.5%),
+			radial-gradient(circle, rgb(164 255 138 / 10%), transparent 58%);
+	}
+	.ring {
+		position: absolute;
+		width: 105px;
+		height: 105px;
+		border: 1px solid var(--phosphor-dim);
+		border-radius: 50%;
+	}
+	.ring-two {
+		width: 155px;
+		height: 155px;
+		border-color: var(--line);
+	}
+	.core {
+		color: var(--phosphor);
+		font-size: 2rem;
+		font-weight: 700;
+	}
+	.core span {
+		color: var(--amber);
+	}
+	dl {
+		margin: 0;
+	}
+	dl div {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding: 0.5rem 0;
+		border-bottom: 1px solid var(--line);
+		font-size: 0.62rem;
+	}
+	dt {
+		color: var(--dim);
+	}
+	dd {
+		margin: 0;
+		color: var(--paper);
+		text-align: right;
+	}
+	dd.status {
+		color: var(--phosphor);
+	}
+	.fiction-note {
+		margin: 1rem 0 0;
+		color: var(--dim);
+		font-size: 0.62rem;
+		line-height: 1.7;
+	}
+	.archive-link {
+		display: inline-block;
+		margin-top: 2rem;
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--phosphor-dim);
+		color: var(--phosphor);
+		font-size: 0.7rem;
+		letter-spacing: 0.1em;
+		text-decoration: none;
+	}
+	.archive-link:hover {
+		background: var(--phosphor);
+		color: var(--ink);
+	}
+	.archive-link span {
+		margin-left: 1rem;
+	}
+	@media (max-width: 760px) {
+		.about-grid {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+	}
+</style>

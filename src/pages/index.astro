@@ -1,0 +1,242 @@
+---
+import { getCollection } from 'astro:content';
+import StoryCard from '../components/StoryCard.astro';
+import { SITE_DESCRIPTION } from '../consts';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { withBase } from '../utils/paths';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const [featured, ...recent] = posts;
+---
+
+<SiteLayout title="Resynced // Front Page" description={SITE_DESCRIPTION}>
+	<main class="page-shell front-page">
+		<div class="issue-line">
+			<span>VOL. 09 / ISSUE 044</span>
+			<span>THE GRID NEVER SLEEPS. IT JUST LIES DOWN.</span>
+			<span>EST. AFTER THE BLACKOUT</span>
+		</div>
+
+		<section class="lead-grid" aria-label="Top story">
+			{featured && <StoryCard post={featured} featured />}
+			<aside class="signal-panel">
+				<div class="panel-top">
+					<span class="eyebrow">THE NIGHT FEED</span>
+					<span class="live"><i></i> LIVE-ish</span>
+				</div>
+				<h2>Listen close.<br /><em>The walls have ears.</em></h2>
+				<p>
+					Corporate press says the city is thriving. Corporate press also comes with a warranty
+					and a tracking chip.
+				</p>
+				<div class="frequency-list">
+					<div><span>01</span><span>NOISE FLOOR</span><b>-07 dB</b></div>
+					<div><span>02</span><span>TRUST INDEX</span><b>UNRECOVERABLE</b></div>
+					<div><span>03</span><span>LAST KNOWN PING</span><b>THE UNDERCITY</b></div>
+				</div>
+				<div class="editor-signoff">
+					<span>FILED BY</span>
+					<strong>@_Sync</strong>
+					<span>NO FIXED ADDRESS</span>
+				</div>
+			</aside>
+		</section>
+
+		<section class="latest-section">
+			<div class="section-heading">
+				<h2>Fresh off the wire</h2>
+				<a href={withBase('blog/')}>OPEN THE FULL ARCHIVE →</a>
+			</div>
+			<div class="story-grid">
+				{recent.slice(0, 3).map((post) => <StoryCard post={post} />)}
+			</div>
+		</section>
+
+		<aside class="signoff-strip">
+			<span class="signal-bars" aria-hidden="true">▂ ▅ ▃ ▇ ▄ ▆</span>
+			<p>
+				“Somebody has to write down what happened before the official version gets here.”
+				<span>— @_Sync</span>
+			</p>
+			<a href={withBase('about/')}>WHO'S SENDING THIS? ↗</a>
+		</aside>
+	</main>
+</SiteLayout>
+
+<style>
+	.front-page {
+		padding-top: 1.4rem;
+		padding-bottom: 4rem;
+	}
+	.issue-line {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1rem;
+		padding-bottom: 0.6rem;
+		border-bottom: 1px solid var(--line);
+		color: var(--dim);
+		font-size: 0.62rem;
+		letter-spacing: 0.09em;
+	}
+	.issue-line span:first-child {
+		color: var(--amber);
+	}
+	.lead-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.72fr);
+		gap: 1rem;
+		align-items: stretch;
+	}
+	.signal-panel {
+		display: flex;
+		flex-direction: column;
+		padding: 1.25rem;
+		border: 1px solid var(--line);
+		background:
+			linear-gradient(145deg, rgb(164 255 138 / 5%), transparent 58%),
+			var(--panel);
+	}
+	.panel-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+	.live {
+		color: var(--amber);
+		font-size: 0.62rem;
+	}
+	.live i {
+		display: inline-block;
+		width: 5px;
+		height: 5px;
+		margin-right: 0.25rem;
+		border-radius: 50%;
+		background: var(--amber);
+		vertical-align: 2px;
+	}
+	.signal-panel h2 {
+		margin: 2.2rem 0 0.65rem;
+		color: var(--phosphor);
+		font-size: clamp(1.35rem, 3vw, 2rem);
+		line-height: 1.2;
+	}
+	.signal-panel h2 em {
+		color: var(--paper);
+		font-style: normal;
+	}
+	.signal-panel > p {
+		margin: 0;
+		color: var(--dim);
+		font-size: 0.8rem;
+		line-height: 1.7;
+	}
+	.frequency-list {
+		margin-top: 1.6rem;
+		border-top: 1px solid var(--line);
+	}
+	.frequency-list div {
+		display: grid;
+		grid-template-columns: 2rem 1fr auto;
+		gap: 0.5rem;
+		padding: 0.55rem 0;
+		border-bottom: 1px solid var(--line);
+		color: var(--dim);
+		font-size: 0.58rem;
+		letter-spacing: 0.06em;
+	}
+	.frequency-list div > span:first-child {
+		color: var(--phosphor-dim);
+	}
+	.frequency-list b {
+		color: var(--amber);
+		font-weight: 500;
+	}
+	.editor-signoff {
+		display: flex;
+		align-items: baseline;
+		gap: 0.55rem;
+		margin-top: auto;
+		padding-top: 1.2rem;
+		color: var(--dim);
+		font-size: 0.55rem;
+		letter-spacing: 0.08em;
+	}
+	.editor-signoff strong {
+		color: var(--phosphor);
+		font-size: 0.8rem;
+		letter-spacing: 0;
+	}
+	.editor-signoff span:last-child {
+		margin-left: auto;
+	}
+	.latest-section {
+		margin-top: 3rem;
+	}
+	.story-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+	.signoff-strip {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 2rem;
+		padding: 1rem 1.2rem;
+		border: 1px solid var(--line);
+		background: #09140d;
+	}
+	.signal-bars {
+		color: var(--phosphor);
+		font-size: 1.2rem;
+		letter-spacing: -0.15em;
+		white-space: nowrap;
+	}
+	.signoff-strip p {
+		flex: 1;
+		margin: 0;
+		color: var(--dim);
+		font-size: 0.72rem;
+	}
+	.signoff-strip p span {
+		color: var(--amber);
+	}
+	.signoff-strip a {
+		color: var(--phosphor);
+		font-size: 0.6rem;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	@media (max-width: 800px) {
+		.lead-grid {
+			grid-template-columns: 1fr;
+		}
+		.signal-panel h2 {
+			margin-top: 1rem;
+		}
+		.editor-signoff {
+			margin-top: 1.25rem;
+		}
+	}
+	@media (max-width: 650px) {
+		.issue-line span:nth-child(2) {
+			display: none;
+		}
+		.story-grid {
+			grid-template-columns: 1fr;
+		}
+		.signoff-strip {
+			align-items: flex-start;
+			flex-wrap: wrap;
+		}
+		.signoff-strip p {
+			flex-basis: calc(100% - 3rem);
+		}
+		.signoff-strip a {
+			margin-left: 2.5rem;
+		}
+	}
+</style>
