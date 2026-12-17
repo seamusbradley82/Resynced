@@ -1,8 +1,13 @@
-
-**POSTED BY:** `@_Sync` // DATAPOOL ARCHIVE // NO-REPLY ENABLED  
-**SUBJECT:** THE HIGH-WATER MARK OF THE OLD NET (OR: WHY WE LOST)
-
 ---
+title: "THE HIGH-WATER MARK OF THE OLD NET (OR: WHY WE LOST)"
+description: "Ever wonder how we got here?"
+pubDate: "Nov 29 2089"
+category: "THE NET / DATAKRASH"
+heroImage: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85&sat=-35"
+imageAlt: "The good old days."
+---
+
+**POSTED BY:** `@_Sync` // DATAPOOL ARCHIVE // NO-REPLY ENABLED
 
 If you go up to the busted-out ledges of the upper Glen around four in the morning—right before the acid rain starts turning the neon smear into gray soup—you can almost see it. Not the chrome towers of Corpo Plaza, and not the burning trash barrels down in the Combat Zone. You can see the high-water mark. That invisible line in the static where the old Net finally broke, curdled, and rolled back.
 
