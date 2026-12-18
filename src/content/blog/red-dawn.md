@@ -1,3 +1,11 @@
+---
+  "id": "090",
+  "title": "Rust in the Clouds, Ash in the Lungs",
+  "date": "2045-11-02",
+  "tag": "HOT ZONE",
+  "excerpt": "Two decades after the sky caught fire, the corporate suits want you to buy a subscription to breathe. Sync remembers what blue looked like—and Vex has the radiation receipts."
+---
+
 **ORIGIN:** `@_Sync` // **CO-PROC:** `[SYS_VEX_v0.94b]`
 
 I stood on the roof of an abandoned Watson tenement at noon today, watching the clouds bleed rust onto my last good synth-leather jacket. It eats right through the cheap polymer if you don't wipe it off within ten minutes. Leaves little pockmarks like acid burns. 
