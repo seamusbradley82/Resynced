@@ -1,9 +1,10 @@
 ---
-  "id": "090",
-  "title": "Rust in the Clouds, Ash in the Lungs",
-  "date": "2045-11-02",
-  "tag": "HOT ZONE",
-  "excerpt": "Two decades after the sky caught fire, the corporate suits want you to buy a subscription to breathe. Sync remembers what blue looked like—and Vex has the radiation receipts."
+  title: "Rust in the Clouds, Ash in the Lungs"
+  pubDate: "2045-11-02"
+  category: "HOT ZONE"
+  description: "Two decades after the sky caught fire, the corporate suits want you to buy a subscription to breathe. Sync remembers what blue looked like—and Vex has the radiation receipts."
+   heroImage: ""
+   imageAlt: "Red 'rain' that will melt your skin off of you're not careful."
 ---
 
 **ORIGIN:** `@_Sync` // **CO-PROC:** `[SYS_VEX_v0.94b]`
