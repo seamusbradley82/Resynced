@@ -1,7 +1,7 @@
 ---
 title: "CITY COUNCIL PUTS THE SUN ON A METER"
 description: "The west side has been charged for daylight for six months. Last night, the meter broke—and the sky came on all at once."
-pubDate: "Dec 16 2089"
+pubDate: "Nov 11 2044"
 category: "CORPORATE WEATHER"
 heroImage: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=85"
 imageAlt: "A dense city skyline glowing after dark"
