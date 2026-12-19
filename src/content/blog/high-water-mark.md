@@ -1,7 +1,7 @@
 ---
 title: "THE HIGH-WATER MARK OF THE OLD NET (OR: WHY WE LOST)"
 description: "Ever wonder how we got here?"
-pubDate: "Nov 29 2089"
+pubDate: "Nov 29 2044"
 category: "THE NET / DATAKRASH"
 heroImage: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85&sat=-35"
 imageAlt: "The good old days."
