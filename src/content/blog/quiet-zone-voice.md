@@ -3,7 +3,7 @@ title: "THE QUIET ZONE HAS A VOICE"
 description: "A dead stretch of spectrum beneath the old exchange is carrying a broadcast no license can explain."
 pubDate: "Dec 07 2089"
 category: "SIGNAL / UNDERCITY"
-heroImage: "https://images.unsplash.com/photo-1519603380771-5b0d1cb48b2d?auto=format&fit=crop&w=1600&q=85"
+heroImage: "../../src/assets/image_dcc650d.jpg"
 imageAlt: "A distant skyline seen beneath a deep blue night"
 ---
 
