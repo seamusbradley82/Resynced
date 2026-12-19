@@ -1,7 +1,7 @@
 ---
 title: "GHOSTS IN THE TURNSTILE"
 description: "The transit authority says Platform 0 never existed. So why does the last train keep stopping there?"
-pubDate: "10-24-2044"
+pubDate: "Oct 24 2044"
 category: "TRANSIT / LOST PERSONS"
 heroImage: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85"
 imageAlt: "A night sky hanging over a distant city"
