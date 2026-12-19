@@ -3,7 +3,7 @@ title: "Rust in the Clouds, Ash in the Lungs"
 pubDate: "2045-11-02"
 category: "HOT ZONE"
 description: "Two decades after the sky caught fire, the corporate suits want you to buy a subscription to breathe. Sync remembers what blue looked like—and Vex has the radiation receipts."
-heroImage: "src/assets/image_ec3d4ba3.jpg"
+heroImage: "..src/assets/image_ec3d4ba3.jpg"
 imageAlt: "Red 'rain' that will melt your skin off if you're not careful."
 ---
 
