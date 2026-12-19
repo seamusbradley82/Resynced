@@ -3,7 +3,7 @@ title: "THE GOLDEN HIVE"
 pubDate: "2045-11-16"
 category: "MEGACORPS / MEMRISTERS"
 description: "The next generation of wet wear is genetically engineered bee vomit, served up exclusively by your pals at Aethalgard. Who needs food? We've got kibble."
-heroImage: "../../assets/image_ec3d4ba3.jpg"
+heroImage: "../../assets/image_299bbd34.jpg
 imageAlt: "Looks like a ripper doc's den, doesn't it? Think again."
 ---
 
