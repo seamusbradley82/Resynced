@@ -3,7 +3,7 @@ title: "NIGHT MARKET DEALS IN BORROWED MEMORIES"
 description: "At the edge of the canal, people are selling moments they swear they never lived."
 pubDate: "Nov 18 2044"
 category: "BLACK MARKET / CULTURE"
-heroImage: "../../src/assets/image_dcc650d.jpg"
+heroImage: '../../assets/image_dcc650d.jpg'
 imageAlt: "A dimly lit urban night scene beneath a dark sky"
 ---
 
