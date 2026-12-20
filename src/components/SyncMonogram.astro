@@ -1,0 +1,105 @@
+---
+// src/components/SyncMonogram.astro
+interface Props {
+  href?: string;
+}
+
+const { href = "/" } = Astro.props;
+---
+
+<a href={href} class="sync-monogram" aria-label="Sync Home">
+  <span class="monogram-text" data-text="[@_@]">[@_@]</span>
+</a>
+
+<style>
+  .sync-monogram {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    user-select: none;
+  }
+
+  .monogram-text {
+    display: inline-block;
+    position: relative;
+  }
+
+  /* Active glitch effect */
+  .sync-monogram.is-glitching .monogram-text {
+    animation: glitch-skew 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    text-shadow: 
+      2px 0 #ff0055, 
+      -2px 0 #00fff9;
+  }
+
+  /* Respect user motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .sync-monogram.is-glitching .monogram-text {
+      animation: none;
+      text-shadow: none;
+    }
+  }
+
+  @keyframes glitch-skew {
+    0% { transform: translate(0, 0) skew(0deg); }
+    20% { transform: translate(-2px, 1px) skew(8deg); }
+    40% { transform: translate(2px, -1px) skew(-8deg); }
+    60% { transform: translate(-1px, 0px) skew(4deg); }
+    80% { transform: translate(1px, 1px) skew(-2deg); }
+    100% { transform: translate(0, 0) skew(0deg); }
+  }
+</style>
+
+<script>
+  function initMonograms() {
+    const monograms = document.querySelectorAll('.sync-monogram');
+    const baseFace = '[@_@]';
+    const glitchFaces = ['[@_~]', '[@_o]', '[@_0]'];
+
+    monograms.forEach((el) => {
+      // Prevent duplicate timers if Astro ViewTransitions are enabled
+      if (el.dataset.initialized) return;
+      el.dataset.initialized = 'true';
+
+      const textSpan = el.querySelector('.monogram-text');
+      if (!textSpan) return;
+
+      const triggerGlitch = () => {
+        const randomFace = glitchFaces[Math.floor(Math.random() * glitchFaces.length)];
+        
+        el.classList.add('is-glitching');
+        textSpan.textContent = randomFace;
+
+        // Hold the expression briefly (150ms - 350ms)
+        const holdTime = Math.floor(Math.random() * 200) + 150;
+        
+        setTimeout(() => {
+          textSpan.textContent = baseFace;
+          el.classList.remove('is-glitching');
+        }, holdTime);
+      };
+
+      // Schedule random glitches every 3 to 8 seconds
+      const scheduleNext = () => {
+        const nextDelay = Math.floor(Math.random() * 5000) + 3000;
+        setTimeout(() => {
+          triggerGlitch();
+          scheduleNext();
+        }, nextDelay);
+      };
+
+      // Also glitch immediately when hovered
+      el.addEventListener('mouseenter', triggerGlitch);
+
+      scheduleNext();
+    });
+  }
+
+  // Runs on initial load and works with Astro's <ViewTransitions />
+  initMonograms();
+  document.addEventListener('astro:after-swap', initMonograms);
+</script>
