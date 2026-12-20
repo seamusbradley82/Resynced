@@ -1,6 +1,7 @@
 ---
 import { SITE_TITLE } from '../consts';
 import { withBase, withoutBase } from '../utils/paths';
+import SyncMonogram from './SyncMonogram.astro';
 const pathname = withoutBase(Astro.url.pathname);
 ---
 
@@ -10,10 +11,12 @@ const pathname = withoutBase(Astro.url.pathname);
 		<span class="signal-status"><i aria-hidden="true"></i> UPLINK UNSTABLE</span>
 	</div>
 	<div class="masthead">
-		<a class="wordmark" href={withBase('')} aria-label={`${SITE_TITLE} home`}>
-			<span class="mark">R<span>/</span></span>
-			<span>{SITE_TITLE}<small>THE CITY, WITHOUT PERMISSION</small></span>
-		</a>
+		<div class="wordmark">
+	<SyncMonogram href={withBase('')} />
+	<a class="brand-name" href={withBase('')} aria-label={`${SITE_TITLE} home`}>
+		<span>{SITE_TITLE}<small>THE CITY, WITHOUT PERMISSION</small></span>
+	</a>
+</div>
 		<div class="byline">A pirate frequency<br /><b>by @_Sync</b></div>
 	</div>
 	<nav aria-label="Main navigation">
@@ -86,6 +89,10 @@ const pathname = withoutBase(Astro.url.pathname);
 		font-weight: 500;
 		letter-spacing: 0.2em;
 	}
+	.brand-name {
+    	color: inherit;
+    	text-decoration: none;
+    }
 	.mark {
 		display: grid;
 		width: 2.65rem;
