@@ -3,7 +3,7 @@ title: "The 50,000eb 'Lapdog' in Sector 4"
 description: "A leaked alley-cam frame revealing that Kuroda-Vance's missing pedigree pet is actually a scarred street mutt carrying high-draw wetware."
 category: "MEGACORPS / DATA LEAKS"
 pubDate: 2045-08-14
-heroImage: "/images/your-hero-image-path.png"
+heroImage: "../../assets/mutt_gold_collar_1796494516378.jpg"
 imageAlt: "A hazy, red-tinged dawn street canyon in Night City lined with weathered skyscrapers, construction cranes, and makeshift shipping container stalls."
 ---
 
