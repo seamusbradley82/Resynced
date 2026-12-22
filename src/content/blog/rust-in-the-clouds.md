@@ -1,5 +1,5 @@
 ---
-title: "Rust in the Clouds, Ash in the Lungs"
+title: "RUST IN THE CLOUDS, ASH IN THE LUNGS"
 pubDate: "2045-11-09"
 category: "HOT ZONE"
 description: "Two decades after the sky caught fire, the corporate suits want you to buy a subscription to breathe. Sync remembers what blue looked like—and Vex has the radiation receipts."
